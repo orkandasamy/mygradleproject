@@ -5,9 +5,39 @@
  */
 
 plugins {
+    id 'java'
+    id 'jacoco'
+
     // Apply the common convention plugin for shared build configuration between library and application projects.
     id 'buildlogic.java-common-conventions'
 
     // Apply the application plugin to add support for building a CLI application in Java.
     id 'application'
 }
+
+jacoco {
+    toolVersion = "0.8.13"
+}
+
+jacocoTestCoverageVerification {
+    violationRules {
+        rule {
+            limit {
+                minimum = 0.70 // 70% minimum coverage
+            }
+        }
+    }
+}
+
+tasks.test {
+    finalizedBy tasks.jacocoTestReport, jacocoTestCoverageVerification
+}
+
+tasks.jacocoTestReport {
+    dependsOn tasks.test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
